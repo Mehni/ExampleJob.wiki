@@ -3,8 +3,8 @@ Welcome to the Example Job wiki. These pages will break down the different eleme
 This wiki contains the follow pages: 
 
 Job Assignment
-- [JobGivers](https://github.com/Mehni/ExampleJob/wiki/1a)-Job-Assignment-via-JobGiver)
-- [WorkGivers](https://github.com/Mehni/ExampleJob/wiki/1b)-Job-Assignment-via-WorkGiver)
+- [JobGivers](https://github.com/Mehni/ExampleJob/wiki/1a\)-Job-Assignment-via-JobGiver)
+- [WorkGivers](https://github.com/Mehni/ExampleJob/wiki/1b\)-Job-Assignment-via-WorkGiver)
 
 Defs
 
