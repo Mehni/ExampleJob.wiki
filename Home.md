@@ -2,7 +2,7 @@ Welcome to the Example Job wiki. These pages will break down the different eleme
 
 The general workflow of how a Job comes to be starts at a Job- or WorkGiver. That checks for conditions, and tells the pawn in question to start a new Job with an assigned JobDef and target. The JobDef points to the JobDriver, which contains the steps required to complete the Job. Toils are the individual steps.
 
-This wiki contains the follow pages: 
+This wiki contains the following pages: 
 
 Job Assignment, where Jobs get assigned.
 - [JobGivers](https://github.com/Mehni/ExampleJob/wiki/1a\)-Job-Assignment-via-JobGiver)
