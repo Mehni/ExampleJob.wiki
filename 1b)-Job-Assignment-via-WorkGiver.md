@@ -1,4 +1,4 @@
-Much the same as the JobGiver. Almost all WorkGivers derive from `WorkGiver_Scanner` which in turn derives from `WorkGiver`. `WorkGiver` provides a few basic checks for an early-out before the `WorkGiver_Scanner`. Depending on the implementation of your WorkGiver, you can use its `PotentialWorkThingRequest` as a filter, use that to override the HasJobOnThing boolean, or simply override JobOnThing and return a new Job.
+Much the same as the JobGiver. In fact, it's JobGiver_Work that triggers a WorkGiver. Almost all WorkGivers derive from `WorkGiver_Scanner` which in turn derives from `WorkGiver`. `WorkGiver` provides a few basic checks for an early-out before the `WorkGiver_Scanner`. Depending on the implementation of your WorkGiver, you can use its `PotentialWorkThingRequest` as a filter, use that to override the HasJobOnThing boolean, or simply override JobOnThing and return a new Job.
 
 Below is a truncated early version of Pick Up And Haul. This old version was quite buggy in practice, but for illustration purposes it works fine.
 
