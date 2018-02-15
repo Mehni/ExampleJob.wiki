@@ -7,6 +7,7 @@ As complex as the rest of the job system was, Toils are enjoyably simple at thei
 This article will deal with the parts of the toil that aren't self-explanatory - or at least weren't for me.
 
 - Almost everything in the MakeNewToils() IEnumerable has to be a Toil, but Toils don't have to be Toils. You can turn a Toil into a delegate, like in the below example.
+- All Toils are evaluated only once: when the job is started. Conditionals such as if-statements will only be evaluated at job start time, even if your job loops.
 - You don't have to do anything inside a Toil. You can end the job inside a delegate, or abuse the queueing system to start a next one. Like in the example below.
 
 
