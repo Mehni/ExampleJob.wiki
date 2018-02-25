@@ -10,33 +10,34 @@ This article will deal with the parts of the toil that aren't self-explanatory -
 - All Toils are evaluated only once: when the job is started. Conditionals such as if-statements will only be evaluated at job start time, even if your job loops. Log.Messages directly inside the enumerator happen instantly. Delegates wait their turn.
 - You don't have to do anything inside a Toil. You can end the job inside a delegate, or abuse the queueing system to start a next one. Like in the example below.
 
+```cs
+  Toil takeThing = new Toil
+  {
+      initAction = () =>
+      {
+          Pawn actor = this.pawn;
+          Thing thing = actor.CurJob.GetTarget(TargetIndex.A).Thing;
+          Toils_Haul.ErrorCheckForCarry(actor, thing);
 
-        Toil takeThing = new Toil
-        {
-            initAction = () =>
-            {
-                Pawn actor = this.pawn;
-                Thing thing = actor.CurJob.GetTarget(TargetIndex.A).Thing;
-                Toils_Haul.ErrorCheckForCarry(actor, thing);
+          int num = Mathf.Min(thing.stackCount, MassUtility.CountToPickUpUntilOverEncumbered(actor, thing));
+          if (num <= 0)
+          {
+              Job haul = HaulAIUtility.HaulToStorageJob(actor, thing);
 
-                int num = Mathf.Min(thing.stackCount, MassUtility.CountToPickUpUntilOverEncumbered(actor, thing));
-                if (num <= 0)
-                {
-                    Job haul = HaulAIUtility.HaulToStorageJob(actor, thing);
-
-                    if (haul?.TryMakePreToilReservations(actor) ?? false)
-                    {
-                        actor.jobs.jobQueue.EnqueueFirst(haul, new JobTag?(JobTag.Misc));
-                    }
-                    actor.jobs.curDriver.JumpToToil(wait);
-                }
-                else
-                {
-                    actor.inventory.GetDirectlyHeldThings().TryAdd(thing.SplitOff(num), true);
-                }
-            }
-        };
-        yield return takeThing;
+              if (haul?.TryMakePreToilReservations(actor) ?? false)
+              {
+                  actor.jobs.jobQueue.EnqueueFirst(haul, new JobTag?(JobTag.Misc));
+              }
+              actor.jobs.curDriver.JumpToToil(wait);
+          }
+          else
+          {
+              actor.inventory.GetDirectlyHeldThings().TryAdd(thing.SplitOff(num), true);
+          }
+      }
+  };
+  yield return takeThing;
+```
 
 - JobDriver_DoBill is the most complex collection of Toils, and documented source code is supplied with the game. JobDriver_InteractAnimal is another semi-clever example.
 - Usually a Toil takes a minimum of a frame to activate (I think this is partially to avoid hardlock loops.) the `atomicWithPrevious` flag basically means that this does something instantly and doesn't really take time, so it should be executed in the same frame.
